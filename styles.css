@@ -470,51 +470,62 @@ p  { color: var(--gray-500); }
 /* ═══════════════════════════════════════════════════════════
    EXPERIENCE
 ═══════════════════════════════════════════════════════════ */
-.experience__grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 28px;
-}
+/* Časová osa: období | linka se zastávkou | firma a role | náplň */
 .case-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 172px 260px minmax(0, 1fr);
+  column-gap: 40px;
+  padding-bottom: 52px;
+}
+.case-card:last-child { padding-bottom: 0; }
+.case-card::before {
+  content: '';
+  position: absolute;
+  left: 149px; top: 14px; bottom: -14px;
+  width: 6px;
+  background: var(--teal);
+}
+.case-card:last-child::before { display: none; }
+.case-card::after {
+  content: '';
+  position: absolute;
+  left: 141px; top: 3px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
   background: var(--white);
-  border-radius: var(--radius-lg);
-  padding: 36px;
-  border: 1px solid var(--gray-300);
-  transition: transform .3s, box-shadow .3s;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  border: 4px solid var(--navy);
 }
-.case-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
-.case-card__meta { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-.case-card__company { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--navy); }
+.case-card:first-child::after { background: var(--teal); }
+.case-card__meta { display: contents; }
+.case-card__meta > div { grid-column: 2; grid-row: 1; }
 .case-card__period {
-  font-size: .78rem;
-  color: var(--teal);
+  grid-column: 1; grid-row: 1;
   font-weight: 600;
-  background: var(--teal-dim);
-  padding: 4px 12px;
-  border-radius: 100px;
+  font-size: .95rem;
+  color: var(--navy);
   white-space: nowrap;
-  flex-shrink: 0;
 }
-.case-card__role { font-size: .85rem; color: var(--gray-500); font-weight: 500; margin-top: 2px; }
-.case-card__outcome h4 {
-  font-size: .8rem;
-  text-transform: uppercase;
-  letter-spacing: .08em;
-  color: var(--teal);
+.case-card__company { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.15rem; line-height: 1.4; color: var(--navy); }
+.case-card__role { font-size: .9rem; line-height: 1.5; color: var(--gray-500); margin-top: 6px; }
+.case-card__outcome { grid-column: 3; grid-row: 1; }
+.case-card__outcome h4 { font-size: .95rem; font-weight: 600; line-height: 1.7; color: var(--navy); margin-bottom: 6px; }
+.case-card__outcome li {
+  position: relative;
+  padding-left: 20px;
   margin-bottom: 10px;
-  font-weight: 600;
-}
-.case-card__outcome ul { display: flex; flex-direction: column; gap: 8px; }
-.case-card__outcome ul li {
-  font-size: .88rem;
+  font-size: .95rem;
+  line-height: 1.6;
   color: var(--gray-500);
-  display: flex;
-  gap: 8px;
 }
-.case-card__outcome ul li::before { content: '✓'; color: var(--teal); font-weight: 700; flex-shrink: 0; }
+.case-card__outcome li:last-child { margin-bottom: 0; }
+.case-card__outcome li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: .72em;
+  width: 9px; height: 3px;
+  background: var(--teal);
+}
 
 /* ═══════════════════════════════════════════════════════════
    TESTIMONIALS
@@ -818,7 +829,8 @@ p  { color: var(--gray-500); }
   .about__photo-wrap { flex-direction: row; align-items: flex-start; }
   .about__stats { flex-direction: row; flex-wrap: wrap; }
   .stat-card { flex: 1 1 calc(50% - 8px); }
-  .experience__grid { grid-template-columns: 1fr; }
+  .case-card { grid-template-columns: 172px minmax(0, 1fr); }
+  .case-card__outcome { grid-column: 2; grid-row: 2; margin-top: 16px; }
   .testimonials__grid { grid-template-columns: 1fr; }
   .contact__grid { grid-template-columns: 1fr; gap: 40px; }
   .process__steps { grid-template-columns: 1fr; gap: 40px; }
@@ -834,14 +846,17 @@ p  { color: var(--gray-500); }
 @media (max-width: 768px) {
   .nav__links, .nav__cta { display: none; }
   .nav__hamburger { display: flex; }
+  /* osa u levého okraje, období nad názvem firmy */
+  .case-card { grid-template-columns: minmax(0, 1fr); padding: 0 0 44px 42px; }
+  .case-card::before { left: 8px; }
+  .case-card::after { left: 0; }
+  .case-card__meta > div, .case-card__period, .case-card__outcome { grid-column: 1; grid-row: auto; }
+  .case-card__period { order: -1; color: var(--teal); }
   .hero__ctas { flex-direction: column; }
   .hero__scroll-hint { display: none; } /* na mobilu překrýval tlačítko */
   .hero__ctas .btn { text-align: center; justify-content: center; }
 }
 @media (max-width: 480px) {
-  /* dlouhé názvy firem vedle období roztahovaly stránku přes šířku displeje */
-  .case-card { padding: 28px 24px; }
-  .case-card__meta { flex-direction: column; }
   .about__photo-wrap { flex-direction: column; align-items: center; }
   .about__stats { flex-direction: column; }
   .stat-card { flex: unset; width: 100%; }
@@ -853,5 +868,5 @@ p  { color: var(--gray-500); }
   .reveal { opacity: 1; transform: none; transition: none; }
   .reveal-delay-1, .reveal-delay-2, .reveal-delay-3, .reveal-delay-4 { transition-delay: 0s; }
   .hero__scroll-hint::after { animation: none; }
-  .btn:hover, .service-card:hover, .case-card:hover, .cert-card:hover { transform: none; }
+  .btn:hover, .service-card:hover, .cert-card:hover { transform: none; }
 }

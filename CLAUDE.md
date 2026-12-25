@@ -49,6 +49,8 @@ FTPS upload; the procedure, server and credential location are in `README.md` (s
 
 **Icons:** inline SVG sprite (Lucide-style, `stroke: currentColor`) at the top of `<body>`, referenced via `<svg class="icon"><use href="#i-..."/></svg>`. No emoji icons — they render inconsistently across platforms.
 
+**Experience timeline:** `#experience` is a vertical timeline (period, line with a stop, company and role, content), not cards. Chosen by Jiri on 2026-12-25 from a redesign proposal; the rest of that proposal was rejected and the original design stays.
+
 **Page sections (in order):** `#mainNav` → `#home` (hero) → trust strip (companies) → `#about` → `#pillars` → `#services` → `#process` → `#engage` → `#experience` → `#certifications` → `#contact` → footer
 
 **SEO/social:** each HTML file has canonical + `hreflang` alternates, Open Graph/Twitter meta (image = `photo.jpg`), and JSON-LD `Person` structured data.
