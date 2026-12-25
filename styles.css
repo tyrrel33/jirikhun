@@ -382,6 +382,7 @@ p  { color: var(--gray-500); }
   grid-template-columns: repeat(3, 1fr);
   gap: 28px;
 }
+.services__grid--pair { grid-template-columns: repeat(2, 1fr); }
 .service-card {
   background: var(--white);
   border-radius: var(--radius-lg);
@@ -572,6 +573,17 @@ p  { color: var(--gray-500); }
   gap: 16px;
   margin-top: 48px;
 }
+.certs__grid--main { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+.certs__more { margin-top: 32px; }
+.certs__more summary {
+  width: fit-content;
+  margin: 0 auto;
+  cursor: pointer;
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--teal-light);
+}
+.certs__more .certs__grid { margin-top: 24px; }
 .cert-card {
   background: rgba(255,255,255,.05);
   border: 1px solid rgba(255,255,255,.1);
@@ -682,6 +694,10 @@ p  { color: var(--gray-500); }
 }
 .form__submit:hover { background: var(--teal-light); transform: translateY(-1px); }
 
+.form__privacy { margin-top: 16px; font-size: .8rem; }
+.form__privacy p { color: rgba(255,255,255,.6); margin-bottom: 8px; }
+.form__privacy summary { cursor: pointer; color: var(--teal-light); margin-bottom: 8px; }
+
 /* ═══════════════════════════════════════════════════════════
    FOOTER
 ═══════════════════════════════════════════════════════════ */
@@ -693,6 +709,7 @@ p  { color: var(--gray-500); }
 .footer__links { display: flex; gap: 24px; align-items: center; }
 .footer__links a { color: rgba(255,255,255,.4); font-size: .85rem; transition: color .2s; }
 .footer__links a:hover { color: var(--teal); }
+.footer__legal { font-size: .78rem; color: rgba(255,255,255,.5); margin-top: 24px; }
 .footer__copy {
   width: 100%;
   text-align: center;
@@ -701,17 +718,6 @@ p  { color: var(--gray-500); }
   padding-top: 28px;
   border-top: 1px solid rgba(255,255,255,.06);
   margin-top: 16px;
-}
-
-/* ─── Hero Areas Tag Row ────────────────────────────────────── */
-.hero__areas {
-  font-size: .8rem;
-  font-weight: 600;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--teal-light);
-  margin-bottom: 40px;
-  line-height: 1.8;
 }
 
 /* ─── Trust Strip (companies) ────────────────────────────────── */
@@ -785,8 +791,8 @@ p  { color: var(--gray-500); }
   font-style: italic;
 }
 
-/* ─── PM & Portfolio CTA block ───────────────────────────────── */
-.pm-cta {
+/* ─── Výzva k diagnostickému hovoru (sekce Spolupráce) ───────── */
+.engage-cta {
   margin-top: 64px;
   padding: 40px 48px;
   background: var(--teal-dim);
@@ -794,20 +800,12 @@ p  { color: var(--gray-500); }
   border-radius: var(--radius-lg);
   text-align: center;
 }
-.pm-cta p {
+.engage-cta p {
   font-size: 1rem;
   color: var(--navy);
   max-width: 580px;
   margin: 0 auto 24px;
   line-height: 1.75;
-}
-
-/* ─── Signature badge variant ────────────────────────────────── */
-.badge--signature {
-  background: rgba(13,148,136,.18);
-  color: var(--teal);
-  border: 1px solid rgba(13,148,136,.35);
-  margin-bottom: 10px;
 }
 
 /* ═══════════════════════════════════════════════════════════
@@ -828,16 +826,22 @@ p  { color: var(--gray-500); }
   .pillars__grid { grid-template-columns: 1fr; }
   .pillar { border-right: none; border-bottom: 1px solid var(--gray-300); }
   .pillar:last-child { border-bottom: none; }
-  .pm-cta { padding: 32px 24px; }
+  .engage-cta { padding: 32px 24px; }
   .footer__inner { justify-content: center; text-align: center; }
+  .footer__links { flex-wrap: wrap; justify-content: center; }
+  .footer__legal { text-align: center; }
 }
 @media (max-width: 768px) {
   .nav__links, .nav__cta { display: none; }
   .nav__hamburger { display: flex; }
   .hero__ctas { flex-direction: column; }
+  .hero__scroll-hint { display: none; } /* na mobilu překrýval tlačítko */
   .hero__ctas .btn { text-align: center; justify-content: center; }
 }
 @media (max-width: 480px) {
+  /* dlouhé názvy firem vedle období roztahovaly stránku přes šířku displeje */
+  .case-card { padding: 28px 24px; }
+  .case-card__meta { flex-direction: column; }
   .about__photo-wrap { flex-direction: column; align-items: center; }
   .about__stats { flex-direction: column; }
   .stat-card { flex: unset; width: 100%; }
